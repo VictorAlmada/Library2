@@ -1,0 +1,65 @@
+1. Setup inicial
+
+	Criar projeto Spring Boot com Maven e dependências:
+
+	Web
+
+	JPA + MySQL Driver
+
+	Lombok
+
+	Validation
+
+	Thymeleaf
+
+	Spring Security
+
+	Test
+
+	Configuração do application.properties para MySQL.
+
+2. Modelagem das entidades
+
+	Livro (titulo, ano, autor, etc.)
+
+	Autor (nome, nacionalidade, etc.)
+
+	Relacionamento Livro → Autor (Many-to-One).
+
+3. Camadas Repository / Service / Controller
+
+	CRUD básico.
+
+	Uso de DTOs.
+
+4. Página Thymeleaf inicial
+
+	Página home listando todos os livros com nome do autor.
+
+	Botões para adicionar, editar e excluir.
+
+5. Formulários com validação
+
+	Exibir mensagens de erro personalizadas.
+
+6. Tratamento de exceções
+
+	GlobalExceptionHandler para mensagens claras.
+
+7. Segurança básica
+
+	Login de admin para gerenciar CRUD.
+
+	Usuário visitante só pode visualizar.
+
+8. Testes unitários
+
+	Pelo menos um teste por camada (repository/service/controller).
+
+9. Ajustes visuais
+
+	CSS para deixar a página elegante (Bootstrap para agilizar).
+
+10. Deploy local e README
+
+	Rodar tudo no localhost e documentar.

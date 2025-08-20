@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Autor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">📚 Library 2</a>
+        <div>
+            <a class="btn btn-outline-light btn-sm" href="/autores">Autores</a>
+            <a class="btn btn-outline-light btn-sm" href="/livros">Livros</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 th:text="${autor.id == null} ? 'Cadastrar Autor' : 'Editar Autor'"></h2>
+
+    <form th:action="@{${autor.id == null} ? '/autores' : '/autores/' + ${autor.id}}" method="post" class="mt-3">
+        <input type="hidden" th:if="${autor.id != null}" th:name="id" th:value="${autor.id}" />
+
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="nome" name="nome"
+                   th:value="${autor.nome}" placeholder="Digite o nome do autor" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="nacionalidade" class="form-label">Nacionalidade</label>
+            <input type="text" class="form-control" id="nacionalidade" name="nacionalidade"
+                   th:value="${autor.nacionalidade}" placeholder="Digite a nacionalidade">
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="/autores" class="btn btn-secondary">Voltar</a>
+            <button type="submit" class="btn btn-primary"
+                    th:text="${autor.id == null} ? 'Cadastrar' : 'Salvar Alterações'"></button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
